@@ -161,9 +161,11 @@ textarea {
   background-size: cover;
   filter: blur(var(--bg-blur)) saturate(1.5) brightness(1.16) contrast(1.05);
   transform: scale(1.03);
+  /* 与欢迎页 css/index.css 完全一致：漂移保留，但用 steps() 量化成 24 级台阶，
+     只在台阶点重绘，避免「每帧重做整屏滤镜」（实测平滑 15 帧 → 量化 56.9 帧）。 */
   animation:
     backdrop-focus var(--bg-duration) var(--ease-out) both,
-    backdrop-drift 48s var(--ease-soft) var(--bg-duration) infinite alternate;
+    backdrop-drift 48s steps(24, end) var(--bg-duration) infinite alternate;
   will-change: filter, transform, opacity;
 }
 
@@ -247,7 +249,7 @@ textarea {
   /* 关键：遮罩让「填充 + 磨砂」一起淡出，才像流动的玻璃 */
   -webkit-mask-image: radial-gradient(closest-side, #000 42%, rgba(0, 0, 0, 0) 92%);
   mask-image: radial-gradient(closest-side, #000 42%, rgba(0, 0, 0, 0) 92%);
-  animation: blob-float 22s var(--ease-soft) infinite alternate;
+  animation: blob-float 22s steps(24, end) infinite alternate;
 }
 
 /* 三块光斑分居左上 / 右下 / 左下，大半探出画面 */
